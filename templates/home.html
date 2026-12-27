@@ -1,0 +1,57 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+
+            <section id="introduction">
+                <h2 id="introduction-text" class="thin-text">Indianapolis Portrait & Event Photographer - Trained to notice the details. </h2>
+            </section>
+
+            <section id="carousel">
+                <div id="home-img-carousel" class="splide" role="group" aria-label="home-carousel">
+                    <div class="splide__track">
+                        <ul class="splide__list">
+                            {% for row in carousel_images %}
+                                <li class="splide__slide">
+                                    <!-- row[0] extracts the exact text filename string from the SQL tuple row -->
+                                    <img class="slide-img" src="{{ url_for('static', filename='photos/' + row) }}" alt="Studio Showcase Portfolio Photo">
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="what-its-like">
+                <div id="left-section">
+                    <h3>Lets Do This Together</h3>
+                    <h2>What It's Like<br>Working With<br>Shiflet Studios</h2>
+                    <span id="inquire-today-container"><a id="inquire-link" href="/contact">Inquire Today</a></span>
+                </div>
+                <div id="right-section">
+                    <h2>No awkward posing<br>Relaxed sessions<br>Collaboration<br>Guidance from start to finish<br>Fast turnaround<br>Edited with true to life colors</h2>
+                </div>
+            </section>
+
+            <section id="testimonials">
+                    <div class="splide testimonial-slider" role="group" aria-label="home-carousel">
+                        <div class="splide__track">
+                            <ul class="splide__list">
+                                {% for row in testimonials %}
+                                <li class="splide__slide">
+                                    <!-- row[0] extracts the exact text filename string from the SQL tuple row -->
+                                    <div class="image-container">
+                                        <img class="slide-img" src="{{ url_for('static', filename='photos/' + row[0]) }}" alt="Studio Showcase Portfolio Photo">
+                                        <div class="text-overlay">
+                                            <h2>Testimonials</h2>
+                                            <p>Ex: "{{ row[2] }}"</p>
+                                            <h3>{{ row[1] }}</h3>
+                                        </div>
+                                    </div>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+            </section>
+
+{% endblock %}
