@@ -9,16 +9,9 @@ app = Flask(__name__)
 def home():
     connection = sqlite3.connect("database.db")
     cursor = connection.cursor()
-
-    #For carousel
-    cursor.execute("SELECT image_name FROM homepage_carousel_images")
-
-    raw_images = cursor.fetchall()
     connection.close()
 
-    carousel_images = [row[0] for row in raw_images]
-
-    return render_template('home.html', page_class='home-page', carousel_images=carousel_images, testimonials=testimonial_creation())
+    return render_template('home.html', page_class='home-page', testimonials=testimonial_creation())
 
 
 @app.route('/portfolio')
@@ -50,9 +43,6 @@ def portfolio(category=None):
         active_category=category
     )
 
-@app.route('/wedding-investments')
-def wedding_investments():
-    return render_template('wedding_investments.html', page_class='wedding-investments-page', testimonials=testimonial_creation())
 
 @app.route('/lifestyle')
 def lifestyle():
