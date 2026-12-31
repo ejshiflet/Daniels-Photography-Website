@@ -9,9 +9,15 @@ app = Flask(__name__)
 def home():
     connection = sqlite3.connect("database.db")
     cursor = connection.cursor()
+
+     #For carousel
+    cursor.execute("SELECT image_name FROM homepage_carousel_images")
+    raw_images = cursor.fetchall()
+    carousel_images = [row[0] for row in raw_images]
     connection.close()
 
-    return render_template('home.html', page_class='home-page', testimonials=testimonial_creation())
+    return render_template('home.html', page_class='home-page', carousel_images=carousel_images, testimonials=testimonial_creation())
+
 
 
 @app.route('/portfolio')

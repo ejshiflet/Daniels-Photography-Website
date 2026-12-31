@@ -17,6 +17,14 @@ cursor.execute('''
 
 
 cursor.execute('''
+    CREATE TABLE IF NOT EXISTS homepage_carousel_images (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        image_name TEXT NOT NULL
+    )
+''')
+
+
+cursor.execute('''
     CREATE TABLE IF NOT EXISTS testimonials (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     image_name TEXT NOT NULL,

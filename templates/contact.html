@@ -1,6 +1,54 @@
-{% extends 'layout.html' %}
+{% extends 'layout.html' %} {% block content %}
 
-{% block content %}
+<section id="contact">
+  <p class="eyebrow">Inquiries</p>
+  <h1>Get in Touch</h1>
+  <p class="intro">
+    For questions or bookings, send me a note below. I typically respond within
+    48 hours.
+  </p>
+  <p class="intro">
+    <a href="mailto:archive16@gmail.com">archive16@gmail.com</a>
+  </p>
 
+  {% if request.args.get('sent') %}
+  <p class="form-notice">Thanks! Your message was sent.</p>
+  {% endif %} {% if request.args.get('error') %}
+  <p class="form-notice">
+    Sorry, something went wrong. Please email me directly.
+  </p>
+  {% endif %}
+
+  <form class="contact-form" action="/contact" method="POST">
+    <label
+      >First Name *<input
+        name="first-name"
+        type="text"
+        autocomplete="given-name"
+        required
+    /></label>
+    <label
+      >Last Name *<input
+        name="last-name"
+        type="text"
+        autocomplete="family-name"
+        required
+    /></label>
+    <label class="full"
+      >Email *<input name="email" type="email" autocomplete="email" required
+    /></label>
+    <label class="full"
+      >Your Message *<textarea name="message" rows="5" required></textarea>
+    </label>
+    <input
+      type="text"
+      name="website"
+      style="display: none"
+      tabindex="-1"
+      autocomplete="off"
+    />
+    <button type="submit">Send Message</button>
+  </form>
+</section>
 
 {% endblock %}

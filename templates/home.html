@@ -1,6 +1,44 @@
-{% extends 'layout.html' %}
+{% extends 'layout.html' %} {% block content %}
 
-{% block content %}
+<section id="carousel">
+  <div
+    id="home-img-carousel"
+    class="splide"
+    role="group"
+    aria-label="home-carousel"
+  >
+    <div class="splide__track">
+      <ul class="splide__list">
+        {% for row in carousel_images %}
+        <li class="splide__slide">
+          <!-- row[0] extracts the exact text filename string from the SQL tuple row -->
+          <img
+            class="slide-img"
+            src="{{ url_for('static', filename='photos/' + row) }}"
+            alt="Studio Showcase Portfolio Photo"
+          />
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
 
+<section id="display-one">
+  <div id="left-side">
+    <div class="about-text">
+      <p class="eyebrow">Come as you are, stay out late</p>
+      <h2>Photography for people who come alive when the <span>streetlights do</span></h2>
+      <p class="body-text">I'm drawn to the glow of shop windows, the corner you and your friends always end up on, and the laugh that happens right between poses. My work is about real people in real places, with warm light, deep shadows and zero stiffness. You bring your crew and your favorite hoodie, and I'll turn an ordinary night into something you'll want to keep.</p>
+      <a href="/lifestyle" class="read-more">Read More</a>
+    </div>
+  </div>
+  <div id="right-side">
+    <div class="image-frame">
+      <div id="back-tile"></div>
+      <img src="{{ url_for('static', filename='photos/photo_006.jpg')}}" />
+    </div>
+  </div>
+</section>
 
 {% endblock %}

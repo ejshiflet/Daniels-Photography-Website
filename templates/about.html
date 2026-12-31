@@ -2,5 +2,18 @@
 
 {% block content %}
 
-
+<section class="about-page-section">
+    <div class="about-photo">
+      <img src="{{ url_for('static', filename='photos/about_bench.jpg') }}" alt="Portrait of the photographer">
+    </div>
+  
+      <div class="about-simple">
+        <h2>Behind the Lens</h2>
+        <p>Hi, I'm Daniel, the photographer behind Archive 16. I'm drawn to warm light, deep shadows and the small gestures that say more than a posed smile.</p>
+        <p>My approach is unhurried. We talk, we walk, and I give you room to settle in. You don't need to know how to pose, I've got you.</p>
+        <p>Some of my favorite frames happen in between, like a glance away or a quiet laugh. I watch for those.</p>
+        <p>The goal is photographs that still feel true years from now.</p>
+      </div>
+    </div>
+</section>
 {% endblock %}
